@@ -1,0 +1,18 @@
+:root{--bg:#14110f;--fg:#f4ead8;--dim:#8a7f6e;--acc:#ffb347;--ok:#7bd88f;--bad:#ff6b6b;--tile:#2a241e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 30% 0,#2a1f16,var(--bg) 60%);color:var(--fg);font:16px/1.45 Georgia,serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(980px,100%);padding:22px 18px 40px}
+h1{margin:0;letter-spacing:.4em;font-size:34px;color:var(--acc)}.tag{color:var(--dim);margin:2px 0 16px;font-style:italic}
+.cols{display:flex;gap:22px;flex-wrap:wrap}.play{flex:1 1 440px}.howto{flex:1 1 300px;background:#1d1814;border:1px solid #3a3228;border-radius:12px;padding:6px 18px 12px;color:#d9ccb4;align-self:flex-start}
+.howto h2{color:var(--acc);margin:12px 0 4px}.howto h3{color:var(--acc);margin:14px 0 2px;font-size:16px}.howto p{margin:.4em 0}.ex{background:#14110f;padding:8px;border-radius:8px;font-size:14px}.dim{color:var(--dim);font-size:13px}
+kbd{background:#2a241e;border:1px solid #4a4034;border-radius:4px;padding:0 5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;min-height:64px}.row.small{min-height:42px}
+.tile{width:56px;height:62px;border-radius:9px;background:var(--tile);display:flex;align-items:center;justify-content:center;font:700 31px monospace;text-transform:uppercase;transition:all .25s;border:2px solid #4a4034}
+.tile.go{opacity:.25;transform:translateY(14px) scale(.85);border-style:dashed;color:var(--bad)}
+.tile.shed{width:34px;height:38px;font-size:19px;color:var(--dim);background:#1d1814;animation:pop .3s}@keyframes pop{from{transform:scale(1.4)}}
+.lbl{font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-top:12px}
+.entry{display:flex;gap:8px;margin:14px 0 6px}
+input{flex:1;background:#1d1814;border:2px solid #4a4034;border-radius:8px;color:var(--fg);font:700 24px monospace;padding:10px;text-transform:uppercase;letter-spacing:.2em;min-width:0}input:focus{outline:none;border-color:var(--acc)}
+button{background:var(--acc);color:#14110f;border:0;border-radius:8px;padding:10px 16px;font:700 15px Georgia,serif;cursor:pointer}button.ghost{background:#2a241e;color:var(--fg);border:1px solid #4a4034}button:disabled{opacity:.4;cursor:default}
+.msg{min-height:46px;margin:6px 0}.bad{color:var(--bad)}.ok{color:var(--ok)}.big{font-size:20px;color:var(--acc)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.score{color:var(--dim);margin-top:12px}
+pre{background:#1d1814;padding:10px;border-radius:8px;white-space:pre-wrap}
