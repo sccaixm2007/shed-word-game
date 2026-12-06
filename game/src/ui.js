@@ -13,7 +13,8 @@ function render(typed = '') {
   }
   $('cur').innerHTML = [...word].map((c, i) => `<div class="tile${i === fading ? ' go' : ''}">${c}</div>`).join('');
   $('shed').innerHTML = state.shed.map(c => `<div class="tile shed">${c}</div>`).join('') || '<span class="score">nothing yet</span>';
-  $('score').textContent = `${state.label} · score ${state.score}`;
+  const stepsLeft = word.length - 2;
+  $('score').textContent = `${state.label} · score ${state.score} · ${stepsLeft} shed${stepsLeft === 1 ? '' : 's'} to go`;
   $('undo').disabled = state.history.length < 2 || state.done;
   $('hint').disabled = state.done;
 }
@@ -42,7 +43,7 @@ function showEnd() {
   if (sweep) state.score += SCORE.cleanSweep;
   render(); $('inp').disabled = true; $('go').disabled = true; say('');
   const share = `SHED ${state.label}\n${state.history.join(' → ')}\n${sweep ? '✨ Clean Sweep: ' + sweep.toUpperCase() : 'no sweep'} · ${state.score} pts`;
-  $('end').innerHTML = `<div class="msg ok big">${sweep ? `✨ CLEAN SWEEP! Your shed letters spell <b>${sweep.toUpperCase()}</b> (+100)` : 'You made it down to two letters.'}</div>
+  $('end').innerHTML = `<div class="msg ok big">${sweep ? `✨ CLEAN SWEEP! Your shed letters spell <b>${sweep.toUpperCase()}</b> (+${SCORE.cleanSweep})` : 'You made it down to two letters.'}</div>
     ${sweep ? '' : '<div class="score">Tip: some start words allow a path where the shed letters themselves spell a word.</div>'}
     <pre>${share}</pre><button id="copy">Copy result</button>`;
   $('copy').onclick = () => navigator.clipboard && navigator.clipboard.writeText(share);
